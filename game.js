@@ -159,10 +159,10 @@ function showFeedback(type) {
   el.className = 'feedback'; // strip old state classes
 
   if (type === 'match') {
-    el.innerHTML = 'Peeee-třeee <span class="emoji-clap">👏</span>';
+    el.innerHTML = 'Super, turisto! <span class="emoji-clap">👏</span>';
     el.classList.add('feedback-match');
   } else {
-    el.innerHTML = 'Peee-třeee <span class="emoji-sad">😢</span>';
+    el.textContent = 'Zkus to znovu';
     el.classList.add('feedback-nomatch');
   }
 }
@@ -176,7 +176,7 @@ function hideFeedback() {
 // ============================================================
 function showWin() {
   document.getElementById('win-message').textContent =
-    `Úspěšně jste dohráli hru Pe-tře-so za ${moves} tahů!`;
+    `Úspěšně jsem dohrali hru pexeso za ${moves} tahů!`;
   document.getElementById('win-overlay').classList.remove('hidden');
   createConfetti();
 }
