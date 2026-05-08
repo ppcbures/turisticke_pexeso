@@ -51,9 +51,10 @@ header {
 }
 
 .game-title {
-  font-size: clamp(2rem, 8vw, 4.5rem);
+  font-size: clamp(1.3rem, 4.5vw, 2.4rem);
   font-weight: 900;
-  letter-spacing: 4px;
+  letter-spacing: clamp(1px, 0.5vw, 3px);
+  white-space: nowrap;
   background: linear-gradient(90deg, var(--c1) 0%, var(--c2) 25%, var(--c3) 55%, var(--c4) 78%, var(--c1) 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
