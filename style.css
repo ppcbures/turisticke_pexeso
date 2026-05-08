@@ -1,0 +1,507 @@
+/* ================================================
+   RESET + CUSTOM PROPERTIES
+   ================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gap: clamp(5px, 1.5vmin, 12px);
+  --radius: clamp(8px, 2vmin, 14px);
+  --c1: #ff6b6b;
+  --c2: #feca57;
+  --c3: #48dbfb;
+  --c4: #ff9ff3;
+}
+
+/* ================================================
+   BODY / LAYOUT
+   ================================================ */
+body {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.55) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.28) 1px, transparent 1px),
+    radial-gradient(ellipse at top, #1a1040 0%, #0b0b1a 100%);
+  background-size: 210px 210px, 130px 130px, 100%;
+  background-position: 0 0, 65px 48px, 0 0;
+  color: #fff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(6px, 2vh, 16px) clamp(8px, 2vw, 20px);
+  gap: clamp(6px, 1.5vh, 12px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ================================================
+   HEADER
+   ================================================ */
+header {
+  flex-shrink: 0;
+  text-align: center;
+  width: 100%;
+  max-width: 640px;
+}
+
+.game-title {
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--c1) 0%, var(--c2) 25%, var(--c3) 55%, var(--c4) 78%, var(--c1) 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(100, 160, 255, 0.45));
+  line-height: 1.1;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 300% center; }
+}
+
+.stats {
+  margin-top: clamp(4px, 1vh, 10px);
+}
+
+.stat-pill {
+  display: inline-block;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 100px;
+  padding: 4px 22px;
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.3px;
+}
+
+.stat-pill strong {
+  color: var(--c2);
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+/* ================================================
+   FEEDBACK POPUP
+   ================================================ */
+.feedback {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 100;
+  pointer-events: none;
+  font-size: clamp(1.6rem, 6vw, 3.2rem);
+  font-weight: 900;
+  padding: clamp(10px, 2vw, 18px) clamp(16px, 4vw, 30px);
+  border-radius: 20px;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 92vw;
+}
+
+.feedback.hidden {
+  display: none;
+}
+
+.feedback-match {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  box-shadow: 0 8px 40px rgba(0,200,155,0.65), 0 0 80px rgba(150,201,61,0.3);
+  animation:
+    popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both,
+    matchPulse 0.45s ease-in-out 0.35s infinite alternate;
+}
+
+.feedback-nomatch {
+  background: linear-gradient(135deg, #ee0979, #ff6a00);
+  box-shadow: 0 8px 40px rgba(238,9,121,0.65), 0 0 60px rgba(255,106,0,0.3);
+  animation:
+    popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both,
+    nomatchWobble 0.6s ease-in-out 0.35s;
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+}
+
+@keyframes matchPulse {
+  from { transform: translate(-50%, -50%) scale(1);    box-shadow: 0 8px 40px rgba(0,200,155,0.65); }
+  to   { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 14px 60px rgba(0,200,155,0.85); }
+}
+
+@keyframes nomatchWobble {
+  0%,100% { transform: translate(-50%, -50%) rotate(0deg); }
+  20%     { transform: translate(-50%, -50%) rotate(-6deg); }
+  40%     { transform: translate(-50%, -50%) rotate(6deg); }
+  60%     { transform: translate(-50%, -50%) rotate(-4deg); }
+  80%     { transform: translate(-50%, -50%) rotate(4deg); }
+}
+
+.emoji-clap {
+  display: inline-block;
+  animation: clapAnim 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes clapAnim {
+  from { transform: rotate(-20deg) scale(1.1); }
+  to   { transform: rotate(20deg) scale(1.35); }
+}
+
+.emoji-sad {
+  display: inline-block;
+  animation: sadDrop 0.5s ease-out 0.3s both;
+}
+
+@keyframes sadDrop {
+  0%   { transform: translateY(-12px); opacity: 0; }
+  100% { transform: translateY(0);     opacity: 1; }
+}
+
+/* ================================================
+   GAME BOARD
+   ================================================ */
+main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.game-board {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* ================================================
+   CARD
+   ================================================ */
+.card {
+  position: relative;
+  perspective: 900px;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.card:not(.matched):not(.flipped):hover {
+  transform: translateY(-4px) scale(1.04);
+  filter: brightness(1.18);
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius);
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-back {
+  background: #0d0d22;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  background: #fff;
+}
+
+.card.matched {
+  pointer-events: none;
+  animation: cardVanish 0.55s ease-in-out 0.1s both;
+}
+
+@keyframes cardVanish {
+  0%   { transform: scale(1);   opacity: 1; filter: brightness(1); }
+  40%  { transform: scale(1.22); opacity: 1; filter: brightness(2.2) saturate(2); }
+  100% { transform: scale(0);   opacity: 0; }
+}
+
+/* ================================================
+   WIN OVERLAY
+   ================================================ */
+.win-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 18, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.4s ease both;
+}
+
+.win-overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.win-box {
+  background: linear-gradient(160deg, #1c1640 0%, #0f1f40 60%, #0a1530 100%);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 52px) clamp(28px, 6vw, 60px);
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 0 80px rgba(80,100,255,0.1);
+  animation: winBoxPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes winBoxPop {
+  from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1)   rotate(0deg);   opacity: 1; }
+}
+
+.win-trophy {
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  display: block;
+  margin-bottom: 8px;
+  animation:
+    trophyReveal 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both,
+    trophyFloat  2s ease-in-out 1s infinite alternate;
+}
+
+@keyframes trophyReveal {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);    opacity: 1; }
+}
+
+@keyframes trophyFloat {
+  from { transform: translateY(0px)   rotate(-2deg); }
+  to   { transform: translateY(-14px) rotate(2deg);  }
+}
+
+.win-title {
+  font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffd700, var(--c1), var(--c3), #ffd700);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+  margin-bottom: 14px;
+}
+
+.win-message {
+  font-size: clamp(0.95rem, 2.8vw, 1.2rem);
+  color: rgba(255,255,255,0.78);
+  line-height: 1.6;
+  margin-bottom: clamp(20px, 4vh, 32px);
+}
+
+.play-again-btn {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  color: #fff;
+  border: none;
+  padding: clamp(12px, 2.5vw, 18px) clamp(28px, 5vw, 48px);
+  font-size: clamp(1rem, 2.8vw, 1.25rem);
+  font-weight: 700;
+  border-radius: 100px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  box-shadow: 0 6px 28px rgba(255,107,107,0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+}
+
+.play-again-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(255,107,107,0.65);
+}
+
+.play-again-btn:active {
+  transform: translateY(-1px);
+}
+
+/* ================================================
+   BACK PICKER OVERLAY
+   ================================================ */
+.picker-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 18, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.4s ease both;
+}
+
+.picker-overlay.hidden {
+  display: none;
+}
+
+.picker-box {
+  background: linear-gradient(160deg, #1c1640 0%, #0f1f40 60%, #0a1530 100%);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 56px);
+  text-align: center;
+  max-width: 580px;
+  width: 92%;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 0 80px rgba(80,100,255,0.1);
+  animation: winBoxPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.picker-title {
+  font-size: clamp(1.4rem, 5vw, 2.4rem);
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--c2) 0%, var(--c3) 50%, var(--c4) 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+  margin-bottom: 8px;
+}
+
+.picker-subtitle {
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  color: rgba(255,255,255,0.55);
+  margin-bottom: clamp(16px, 3vh, 28px);
+  letter-spacing: 0.3px;
+}
+
+.picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2.5vw, 22px);
+  justify-content: center;
+}
+
+.picker-card {
+  width: clamp(90px, 22vw, 150px);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid rgba(255,255,255,0.1);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  touch-action: manipulation;
+  animation: pickerCardIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.picker-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.picker-card:hover {
+  transform: translateY(-8px) scale(1.07);
+  box-shadow: 0 18px 48px rgba(100,200,255,0.3);
+  border-color: rgba(100,200,255,0.7);
+}
+
+.picker-card:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes pickerCardIn {
+  from { transform: scale(0.5) translateY(20px); opacity: 0; }
+  to   { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+/* ================================================
+   CONFETTI
+   ================================================ */
+.confetti {
+  position: fixed;
+  top: -80px;
+  pointer-events: none;
+  z-index: 210;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%  { transform: translateY(0)     rotate(0deg)   scale(1);   opacity: 1; }
+  80% { opacity: 1; }
+  100%{ transform: translateY(110vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+/* ================================================
+   THEME PICKER CARDS
+   ================================================ */
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  width: clamp(130px, 32vw, 200px);
+  aspect-ratio: unset;
+  height: clamp(180px, 44vw, 270px);
+}
+
+.theme-card img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.theme-card-label {
+  flex-shrink: 0;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  padding: clamp(8px, 1.5vw, 12px) clamp(10px, 2vw, 16px);
+  color: #fff;
+  letter-spacing: 0.4px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}

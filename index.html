@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pe-tře-so</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="game-title">Pe-tře-so</h1>
+    <div class="stats">
+      <span class="stat-pill">Tahů: <strong id="move-count">0</strong></span>
+    </div>
+  </header>
+
+  <div id="feedback" class="feedback hidden"></div>
+
+  <main>
+    <div id="game-board" class="game-board"></div>
+  </main>
+
+  <div id="picker-overlay" class="picker-overlay hidden">
+    <div class="picker-box">
+      <h2 class="picker-title">Vyber téma 🎴</h2>
+      <p class="picker-subtitle">Klikni na obrázek — hra začne!</p>
+      <div id="picker-grid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <div id="win-overlay" class="win-overlay hidden">
+    <div class="win-box">
+      <div class="win-trophy">🏆</div>
+      <h2 class="win-title">Gratulace! 🎉</h2>
+      <p id="win-message" class="win-message"></p>
+      <button id="play-again-btn" class="play-again-btn">Hrát znovu 🔄</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
