@@ -69,6 +69,19 @@ header {
   100% { background-position: 300% center; }
 }
 
+.theme-label {
+  font-size: clamp(0.8rem, 2.2vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+
+.theme-label.hidden {
+  display: none;
+}
+
 .stats {
   margin-top: clamp(4px, 1vh, 10px);
 }

@@ -57,6 +57,10 @@ function initGame() {
   document.getElementById('move-count').textContent = '0';
   document.getElementById('win-overlay').classList.add('hidden');
 
+  const label = document.getElementById('theme-label');
+  label.textContent = currentTheme.name;
+  label.classList.remove('hidden');
+
   // For each unique card name pick exactly one random variant,
   // then duplicate to make 6 pairs and shuffle the 12 cards.
   const selected = Object.values(currentTheme.cards).map(variants =>
